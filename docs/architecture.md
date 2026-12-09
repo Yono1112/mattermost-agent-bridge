@@ -23,7 +23,7 @@ Mattermost Server (:8065, optionally exposed via Tailscale Serve :443)
                                 │ JSON-RPC 2.0 over stdio (ACP)
                                 ▼
                       ACP Coding Agent Process
-                   (Devin / Claude / Codex / Gemini)
+                (Devin / Claude / Codex / Antigravity)
                                 │ stdio (MCP, per session)
                                 ▼
                         mcp_mattermost.py

@@ -1,0 +1,6 @@
+{
+  "name": "Antigravity",
+  "command": ["agy", "acp"],
+  "env": {},
+  "summary_mode": ""
+}

@@ -2,7 +2,7 @@
 
 # mattermost-agent-bridge
 
-[Agent Client Protocol (ACP)](https://agentclientprotocol.com/) に対応した任意のコーディングエージェントと Mattermost を接続する、エージェント非依存のブリッジとセルフホスト Mattermost スタックです。チャンネルでの `@mention`、DM、スレッド返信、ボット投稿への絵文字リアクションをトリガーに、Devin・Claude Code・Codex・Gemini CLI や任意のカスタム ACP エージェントを操作できます。スレッド単位のセッション永続化、ローリング要約、実行中の割り込み・方針転換（steering）、対話型の権限承認カード、Mattermost 組み込み MCP サーバーを備えています。
+[Agent Client Protocol (ACP)](https://agentclientprotocol.com/) に対応した任意のコーディングエージェントと Mattermost を接続する、エージェント非依存のブリッジとセルフホスト Mattermost スタックです。チャンネルでの `@mention`、DM、スレッド返信、ボット投稿への絵文字リアクションをトリガーに、Devin・Claude Code・Codex・Antigravity や任意のカスタム ACP エージェントを操作できます。スレッド単位のセッション永続化、ローリング要約、実行中の割り込み・方針転換（steering）、対話型の権限承認カード、Mattermost 組み込み MCP サーバーを備えています。
 
 ## 主な機能
 
@@ -24,7 +24,7 @@
 | `devin` *(デフォルト)* | Devin | `devin --process-model in-process --permission-mode normal --config {root}/presets/devin-permissions.json acp` | `PATH` に `devin` CLI がありログイン済み |
 | `claude` | Claude Code | `npx -y @agentclientprotocol/claude-agent-acp` | `PATH` に Node.js / `npx` があり Claude Code 認証済み |
 | `codex` | Codex | `npx -y @agentclientprotocol/codex-acp` | `PATH` に Node.js / `npx` があり Codex CLI 認証済み |
-| `gemini` | Gemini CLI | `gemini --acp` | `PATH` に `gemini` CLI があり認証済み |
+| `antigravity` | Antigravity | `agy acp` | `PATH` に Antigravity CLI（`agy` v1.5.0 以降、Gemini CLI の後継）があり、`agy` または `agy acp --login` でログイン済み |
 
 > ACP ハンドシェイク（`initialize` + `session/new`）は `devin` プリセットと `@agentclientprotocol/claude-agent-acp` で動作確認済みです。カスタム設定や `presets/devin-permissions.json` の詳細は [Configuration](docs/configuration.md) を参照してください。
 
@@ -48,7 +48,7 @@ python3 -m venv venv
 
 ```bash
 cp .env.example .env
-# AGENT_PRESET (devin | claude | codex | gemini), BOT_NAME, MM_URL, MM_SITEURL などを設定
+# AGENT_PRESET (devin | claude | codex | antigravity), BOT_NAME, MM_URL, MM_SITEURL などを設定
 ```
 
 3. **Mattermost を起動**（セルフホスト構成の場合。DB 設定は `secrets/mm.env` に配置）:
