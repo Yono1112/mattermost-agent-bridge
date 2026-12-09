@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "permission_mode": "normal",
+  "permissions": {
+    "ask": [
+      "Exec()",
+      "Write(**)",
+      "Fetch()"
+    ],
+    "allow": [
+      "mcp__mattermost__*"
+    ]
+  },
+  "shell": {
+    "setup_complete": true
+  },
+  "theme_mode": "dark"
+}

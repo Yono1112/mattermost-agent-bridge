@@ -1,0 +1,6 @@
+{
+  "name": "Devin",
+  "command": ["devin", "--process-model", "in-process", "--permission-mode", "normal", "--config", "{root}/presets/devin-permissions.json", "acp"],
+  "env": {},
+  "summary_mode": "ask"
+}

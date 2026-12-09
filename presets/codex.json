@@ -1,0 +1,6 @@
+{
+  "name": "Codex",
+  "command": ["npx", "-y", "@agentclientprotocol/codex-acp"],
+  "env": {},
+  "summary_mode": ""
+}

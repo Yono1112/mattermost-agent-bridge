@@ -1,0 +1,20 @@
+# secrets and local settings
+.env
+secrets/
+invite-link.txt
+
+# runtime data and logs (conversation content, sessions, postgres)
+data/
+logs/
+agent-workdir/
+demo-shots/
+
+# third-party binaries / environments
+mattermost/
+venv/
+__pycache__/
+*.pyc
+
+# backups
+*.bak
+*.bak-*

@@ -1,0 +1,6 @@
+{
+  "name": "Gemini CLI",
+  "command": ["gemini", "--acp"],
+  "env": {},
+  "summary_mode": ""
+}

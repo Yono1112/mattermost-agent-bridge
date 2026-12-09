@@ -1,0 +1,6 @@
+{
+  "name": "Claude Code",
+  "command": ["npx", "-y", "@agentclientprotocol/claude-agent-acp"],
+  "env": {},
+  "summary_mode": ""
+}
