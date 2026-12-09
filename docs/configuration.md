@@ -19,7 +19,7 @@ This document covers agent selection, built-in presets, custom agent configs, se
 | `devin` *(default)* | Devin | `devin --process-model in-process --permission-mode normal --config {root}/presets/devin-permissions.json acp` | `"ask"` | Install and log in to the `devin` CLI on `PATH`. `presets/devin-permissions.json` prompts on `Exec()`, `Write(**)`, `Fetch()` and allows `mcp__mattermost__*`. |
 | `claude` | Claude Code | `npx -y @agentclientprotocol/claude-agent-acp` | `""` | Node.js / `npx` on `PATH` and Claude Code auth configured. *(Note: the older `@zed-industries/claude-code-acp` package is deprecated.)* |
 | `codex` | Codex | `npx -y @agentclientprotocol/codex-acp` | `""` | Node.js / `npx` on `PATH` and Codex CLI auth configured. |
-| `gemini` | Gemini CLI | `gemini --acp` | `""` | Install and authenticate the `gemini` CLI on `PATH`. |
+| `antigravity` | Antigravity | `agy acp` | `""` | Install Antigravity CLI (`agy` >= v1.5.0, successor to Gemini CLI; [ACP docs](https://antigravity.google/docs/cli/acp/)) on `PATH` and sign in once with interactive `agy` or `agy acp --login`. |
 
 > **Compatibility note**: ACP handshake (`initialize` + `session/new`) has been smoke-tested with the `devin` preset and the `@agentclientprotocol/claude-agent-acp` adapter.
 
@@ -68,7 +68,7 @@ Secrets are stored outside git under `secrets/`:
 | `MM_BOT_TOKEN` | *(from `MM_BOT_TOKEN_FILE`)* | Bot access token. |
 | `MM_BOT_TOKEN_FILE` | `<root>/secrets/bot.token` | File containing the bot access token if `MM_BOT_TOKEN` is unset. |
 | `ACTION_PORT` | `8066` | Local HTTP port for interactive button callbacks (`/action`) and `/health`. |
-| `AGENT_PRESET` | *(unset -> `presets/devin.json`)* | Preset name under `presets/<name>.json` (`devin`, `claude`, `codex`, `gemini`) or JSON path. |
+| `AGENT_PRESET` | *(unset -> `presets/devin.json`)* | Preset name under `presets/<name>.json` (`devin`, `claude`, `codex`, `antigravity`) or JSON path. |
 | `AGENT_CONFIG` | *(unset)* | Explicit path to an agent JSON config (takes precedence over `AGENT_PRESET`). |
 | `AGENT_CMD` | *(unset)* | Shell-style command line overriding the loaded config's `command`. |
 | `AGENT_NAME` | *(preset `name`)* | Agent name shown in interactive cards and disconnect notices. |

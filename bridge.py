@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Mattermost <-> ACP agent bridge (agent-agnostic: Devin, Claude Code, Codex, Gemini CLI, ...).
+"""Mattermost <-> ACP agent bridge (agent-agnostic: Devin, Claude Code, Codex, Antigravity, ...).
 
 - Listens on the Mattermost WebSocket as the bot (BOT_NAME, default `agent`).
 - On a post that @mentions the bot (or a DM, or a follow-up in a thread where a session exists), runs the prompt in an

@@ -2,7 +2,7 @@ English | [日本語](README.ja.md)
 
 # mattermost-agent-bridge
 
-A self-hosted Mattermost stack and agent-agnostic bridge connecting Mattermost to any coding agent that speaks the [Agent Client Protocol (ACP)](https://agentclientprotocol.com/) over stdio. Mention the bot in a channel, DM it, reply in a thread, or react to its posts to drive Devin, Claude Code, Codex, Gemini CLI, or a custom ACP agent with persistent per-thread sessions, rolling context summaries, mid-turn steering, interactive permission cards, and a built-in Mattermost MCP server.
+A self-hosted Mattermost stack and agent-agnostic bridge connecting Mattermost to any coding agent that speaks the [Agent Client Protocol (ACP)](https://agentclientprotocol.com/) over stdio. Mention the bot in a channel, DM it, reply in a thread, or react to its posts to drive Devin, Claude Code, Codex, Antigravity, or a custom ACP agent with persistent per-thread sessions, rolling context summaries, mid-turn steering, interactive permission cards, and a built-in Mattermost MCP server.
 
 ## Features
 
@@ -24,7 +24,7 @@ Select a preset with `AGENT_PRESET` (default: `devin`), or provide a custom JSON
 | `devin` *(default)* | Devin | `devin --process-model in-process --permission-mode normal --config {root}/presets/devin-permissions.json acp` | `devin` CLI on `PATH` and logged in |
 | `claude` | Claude Code | `npx -y @agentclientprotocol/claude-agent-acp` | Node.js / `npx` on `PATH` and Claude Code auth |
 | `codex` | Codex | `npx -y @agentclientprotocol/codex-acp` | Node.js / `npx` on `PATH` and Codex CLI auth |
-| `gemini` | Gemini CLI | `gemini --acp` | `gemini` CLI on `PATH` and authenticated |
+| `antigravity` | Antigravity | `agy acp` | Antigravity CLI (`agy` >= v1.5.0, successor to Gemini CLI) on `PATH`; sign in once via `agy` or `agy acp --login` |
 
 > ACP handshake (`initialize` + `session/new`) has been smoke-tested with the `devin` preset and `@agentclientprotocol/claude-agent-acp`. See [Configuration](docs/configuration.md) for custom configs and `presets/devin-permissions.json`.
 
@@ -48,7 +48,7 @@ python3 -m venv venv
 
 ```bash
 cp .env.example .env
-# Edit .env: set AGENT_PRESET (devin | claude | codex | gemini), BOT_NAME, MM_URL, MM_SITEURL, etc.
+# Edit .env: set AGENT_PRESET (devin | claude | codex | antigravity), BOT_NAME, MM_URL, MM_SITEURL, etc.
 ```
 
 3. **Start Mattermost** (self-hosted stack; put DB settings in `secrets/mm.env`):
